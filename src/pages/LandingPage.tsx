@@ -19,7 +19,10 @@ import {
   Bot,
   Briefcase,
   Zap,
-  CheckCircle2
+  CheckCircle2,
+  Globe,
+  Award,
+  Layers
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
@@ -30,6 +33,54 @@ export const LandingPage: React.FC = () => {
     setActiveTab('career-test');
     navigate('/career-test');
   };
+
+  const handleNavigateResources = (query: string) => {
+    setActiveTab('resources');
+    navigate('/resources', { state: { searchQuery: query } });
+  };
+
+  const educationPathways = [
+    {
+      title: 'After UG / B.Tech / BCA',
+      subtitle: 'Post-B.Tech & Bachelor Diplomas',
+      count: '450+ Specialization Courses',
+      roles: 'AI Engineer, Full Stack Dev, Cloud Architect, VLSI Design, Data Engineer',
+      badge: 'Popular for Freshers & Tech Graduates',
+      icon: GraduationCap,
+      color: 'from-blue-600/20 to-indigo-600/20',
+      query: 'After UG / B.Tech'
+    },
+    {
+      title: 'After PG / M.Tech / MCA / MBA',
+      subtitle: 'Advanced Masters & CTO Track',
+      count: '280+ High-Tier Programs',
+      roles: 'Principal AI Researcher, VP of Tech, Quant Trader, Systems Architect',
+      badge: 'Executive & Senior Research Track',
+      icon: Award,
+      color: 'from-purple-600/20 to-indigo-600/20',
+      query: 'After PG / M.Tech'
+    },
+    {
+      title: 'Study Abroad / Higher Studies',
+      subtitle: 'USA, Germany, Canada, UK M.S.',
+      count: '150+ Top Universities',
+      roles: 'Master of Science (M.S.) in AI, Computer Science, Cybersecurity & Robotics',
+      badge: 'GRE / IELTS & Foreign Degree Prep',
+      icon: Globe,
+      color: 'from-emerald-600/20 to-teal-600/20',
+      query: 'Study Abroad'
+    },
+    {
+      title: 'Core Engg to Tech Pivot (Mech/ECE/Civil)',
+      subtitle: 'Non-CS to Software Transition',
+      count: '180+ Switch Courses',
+      roles: 'Software Engineer, Data Analyst, Embedded Systems, CAD to Tech',
+      badge: 'Fast-Track Tech Conversion',
+      icon: Layers,
+      color: 'from-amber-600/20 to-orange-600/20',
+      query: 'Core Engineering to Tech Pivot'
+    }
+  ];
 
   const careerCategories = [
     { title: 'Artificial Intelligence & ML', count: '120+ Roles', salary: '$140k - $280k', icon: Bot, glow: 'from-purple-500/20 to-indigo-500/20' },
@@ -51,7 +102,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       name: 'Michael Chang',
-      from: 'College Graduate',
+      from: 'B.Tech Graduate',
       to: 'Cloud Architect at AWS',
       salaryIncrease: '$165k First Year Offer',
       quote: 'Resume Analyzer scored my CV at 45% initially. After implementing the keyword suggestions, I received 6 interview callbacks within a week!',
@@ -59,7 +110,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       name: 'Priya Sharma',
-      from: 'QA Engineer',
+      from: 'M.Tech Student',
       to: 'Full Stack Engineer at Vercel',
       salaryIncrease: 'Doubled Tech Package',
       quote: 'The AI Mock Interview Coach drilled me with real system design questions. I knew exactly how to answer using the STAR technique.',
@@ -153,7 +204,7 @@ export const LandingPage: React.FC = () => {
                       <div className="w-16 h-16 rounded-2xl bg-indigo-600/30 border border-indigo-400/40 flex items-center justify-center text-indigo-300 shadow-lg group-hover:scale-110 transition-transform">
                         <GraduationCap className="w-9 h-9 text-indigo-300" />
                       </div>
-                      <span className="text-[11px] font-bold text-slate-200">Student & Graduate</span>
+                      <span className="text-[11px] font-bold text-slate-200">UG / B.Tech & PG / M.Tech</span>
                     </div>
 
                     {/* AI Connector Badge */}
@@ -213,6 +264,63 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Degree-Based Pathways Section (Post UG/PG/B.Tech/M.Tech) */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800">
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-bold">
+            <GraduationCap className="w-4 h-4 text-indigo-400" />
+            <span>SPECIALIZED QUALIFICATION PATHWAYS</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
+            Courses Available After UG, B.Tech, PG & M.Tech
+          </h2>
+          <p className="text-slate-400 text-sm sm:text-base">
+            Select your current degree or qualification level to explore tailor-made PG diplomas, industrial certifications, higher studies, and career pivot tracks.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {educationPathways.map((path, idx) => {
+            const PathIcon = path.icon;
+            return (
+              <div
+                key={idx}
+                onClick={() => handleNavigateResources(path.query)}
+                className="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-indigo-500/60 shadow-xl transition-all cursor-pointer group space-y-4 relative overflow-hidden"
+              >
+                <div className={`absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl ${path.color} rounded-full blur-3xl group-hover:scale-150 transition-all`} />
+
+                <div className="flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                    <PathIcon className="w-6 h-6" />
+                  </div>
+                  <span className="text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                    {path.badge}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-extrabold text-white group-hover:text-indigo-300 transition-colors">
+                    {path.title}
+                  </h3>
+                  <p className="text-xs text-indigo-400 font-semibold">{path.subtitle}</p>
+                </div>
+
+                <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60 space-y-1 text-xs">
+                  <span className="text-slate-400 text-[10px] font-bold uppercase">Popular Target Career Roles:</span>
+                  <p className="text-slate-200 font-medium">{path.roles}</p>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between text-xs text-indigo-400 font-bold">
+                  <span>Explore {path.count}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Statistics Counter Bar */}
       <section className="py-10 bg-slate-900/80 border-y border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -233,7 +341,7 @@ export const LandingPage: React.FC = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Explore Trending Career Pathways
+            Explore Trending Tech Career Pathways
           </h2>
           <p className="text-slate-400 text-sm sm:text-base">
             Discover in-demand tech domains evaluated with real market growth rates, average salaries, and prerequisite skills.
